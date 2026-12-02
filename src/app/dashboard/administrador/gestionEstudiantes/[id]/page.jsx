@@ -27,7 +27,7 @@ import { useParams, useRouter } from "next/navigation";
 import { useState, useEffect } from "react";
 
 export default function StudentRecords() {
-  const { id } = useParams();
+  const { id: tuition_number } = useParams();
 
   const router = useRouter();
 
@@ -38,16 +38,16 @@ export default function StudentRecords() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (!id) return;
+    if (!tuition_number) return;
 
     const allStudentData = async () => {
       try {
         setLoading(true);
 
-        const studentPromise = getStudentByI(id);
-        const recordPromise = getRecordStudent(id);
-        const periodStudentPromise = getPeriodStudent(id);
-        const pendingSubjectsPromise = getSubjectPending(id);
+        const studentPromise = getStudentByI(tuition_number);
+        const recordPromise = getRecordStudent(tuition_number);
+        const periodStudentPromise = getPeriodStudent(tuition_number);
+        const pendingSubjectsPromise = getSubjectPending(tuition_number);
 
         const [resStudent, dataPeriodStudent, dataSubjectPending, dataRecord] =
           await Promise.all([
@@ -56,7 +56,6 @@ export default function StudentRecords() {
             pendingSubjectsPromise,
             recordPromise,
           ]);
-
         if (resStudent?.data) {
           setStudent(resStudent.data);
         } else if (dataRecord?.data) {
@@ -89,7 +88,7 @@ export default function StudentRecords() {
     };
 
     allStudentData();
-  }, [id]);
+  }, [tuition_number]);
 
   if (loading) {
     return <Loading />;
@@ -109,7 +108,7 @@ export default function StudentRecords() {
           onClick={() => router.back()}
           classNameBtn="text-md font-bold text-cyan-600 dark:text-cyan-400 hover:underline"
         >
-          Volver atrás
+          Volver
         </Button>
       </section>
     );
@@ -154,11 +153,11 @@ export default function StudentRecords() {
               <h1 className="text-2xl font-black text-slate-800 dark:text-zinc-100 uppercase mt-1">
                 {student.studentInfo?.firstName} {student.studentInfo?.lastName}
               </h1>
-              <Button
+              {/*  <Button
                 onClick={() => setIsOpen(true)}
                 icon={faEdit}
                 classNameBtn="p-1 hover:bg-slate-100 dark:hover:bg-zinc-800 text-slate-500 dark:text-zinc-400 rounded-lg transition-colors"
-              />
+              /> */}
             </div>
             <div className="flex flex-wrap gap-3 items-center mt-2">
               <p className="text-slate-500 dark:text-zinc-400 font-mono text-sm">
@@ -422,7 +421,10 @@ export default function StudentRecords() {
             </div>
           </div>
           {periodStudent && (
-            <AcademicRecord periodStudent={periodStudent} idStudent={id} />
+            <AcademicRecord
+              periodStudent={periodStudent}
+              idStudent={tuition_number}
+            />
           )}
         </div>
       </section>

@@ -30,9 +30,10 @@ export default function RecordAcademico({ periodStudent, idStudent }) {
       .then((data) => {
         const periodData = data?.data;
 
-        const newData = periodData.find((n) => n.is_active === true);
+        const newData = periodData?.find((n) => n.is_active === true);
 
         setLapse(periodData);
+        console.log("Lapses:", periodData);
         setSubjectsList(newData || []);
       })
       .catch((err) => {
@@ -72,6 +73,8 @@ export default function RecordAcademico({ periodStudent, idStudent }) {
         icon: faBookBookmark,
       }))
     : [];
+
+    console.log("Lapses:", lapses);
 
   return (
     <div className="w-full space-y-6">
@@ -127,13 +130,7 @@ export default function RecordAcademico({ periodStudent, idStudent }) {
         </div>
       ) : (
         /* Lista de Materias */
-
-        lapses.map((lapse) => {
-          const gradeFinal = lapse.subjects.reduce(
-            (acc, s) => Math.round(acc + s.score / lapse.subjects.length),
-            0,
-          );
-          const isApproved = gradeFinal > 10;
+        lapses?.map((lapse) => {
           return (
             <div
               key={lapse.lapse_name}

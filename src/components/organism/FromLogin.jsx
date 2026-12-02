@@ -89,16 +89,32 @@ export default function FromLogin({ schoolName }) {
 
   return (
     <div>
-      <div className="mb-10">
+      <div className="mb-7 space-y-1.5">
+        <div className="flex items-center justify-center gap-2">
+          <p className="text-md font-extrabold text-transparent bg-linear-to-l to-amber-500 via-orange-500 from-cyan-500 bg-clip-text w-fit">
+            SIGCE
+          </p>
+        </div>
         <div className="font-bold text-slate-800 dark:text-zinc-400 uppercase text-center">
           {schoolName ? schoolName : "Sistema adminstrativo sudo"}
         </div>
         {hasRememberedUser ? (
-          <h1 className="mb-2 text-2xl uppercase font-extrabold text-zinc-900 ">
-            <span className="capitalize text-slate-700 dark:text-zinc-100">
-              {hasRememberedUser ? rememberUser.name : ""}
-            </span>
-          </h1>
+          <div className="flex items-center gap-5">
+            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-cyan-500 dark:bg-orange-600 text-white dark:text-orange-100">
+              <h2 className="text-2xl font-extrabold">{rememberUser.name.split("")[0]}</h2>
+            </div>
+            <div className="flex gap-2 mt-2">
+              <h1 className="text-2xl font-extrabold text-zinc-900 dark:text-zinc-300 ">
+                Hola,{" "}
+                <span className="capitalize  text-slate-700 dark:text-zinc-100">
+                  {hasRememberedUser ? rememberUser.name : ""}
+                </span>
+                <p className="text-sm font-medium text-zinc-500 dark:text-zinc-400">
+                  Nos alegra tenerte de vuelta.
+                </p>
+              </h1>
+            </div>
+          </div>
         ) : (
           <h1 className="mb-2 text-2xl text-center font-extrabold uppercase text-zinc-900 dark:text-white">
             Inicia sesion en tu cuenta

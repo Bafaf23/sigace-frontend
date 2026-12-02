@@ -14,7 +14,7 @@ export default function LegalPage() {
       {/* Banner de Advertencia */}
       <Banner
         icon={faInfo}
-        titel="Lee atentamente"
+        title="Lee atentamente"
         message="Por favor, lea atentamente los siguientes términos y condiciones antes de utilizar nuestro servicio. El acceso o uso de la plataforma implica la aceptación de la totalidad de estas cláusulas."
       />
 

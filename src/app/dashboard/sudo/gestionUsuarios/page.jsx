@@ -104,20 +104,22 @@ export default function UsuariosPage() {
           placeholder="Cedula"
         />
 
-        {pagination && (
-          <Pagination
-            loading={loading}
-            pagination={pagination}
-            onPageChange={handlePageChange}
-          />
-        )}
-        <Button
-          onClick={() => setIsOpen(true)}
-          icon={faPlus}
-          classNameBtn="bg-[#ED781F] hover:bg-orange-500 active:scale-95 transition-all p-3 rounded-xl text-slate-50 w-full md:w-auto"
-        >
-          Crear Usuario
-        </Button>
+        <div className="flex gap-2">
+          {pagination && (
+            <Pagination
+              loading={loading}
+              pagination={pagination}
+              onPageChange={handlePageChange}
+            />
+          )}
+          <Button
+            onClick={() => setIsOpen(true)}
+            icon={faPlus}
+            classNameBtn="bg-[#ED781F] hover:bg-orange-500 active:scale-95 transition-all p-3 rounded-xl text-slate-50 w-full md:w-auto"
+          >
+            Crear Usuario
+          </Button>
+        </div>
       </div>
 
       <TableInsti

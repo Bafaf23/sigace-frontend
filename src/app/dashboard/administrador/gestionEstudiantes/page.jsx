@@ -38,7 +38,7 @@ export default function GestionEstudiantesPage() {
   const [students, setStudents] = useState([]);
   const [pagination, setPagination] = useState(null);
   const [dataLoading, setDataLoading] = useState(true);
-  const [search, setSearch] = useState(null);
+  const [search, setSearch] = useState("");
   const [appliedFilter, setAppliedFilter] = useState("");
 
   const debouncedSearch = useDebounce(search, 400);
@@ -188,7 +188,7 @@ export default function GestionEstudiantesPage() {
                 <td className="px-6 py-4">
                   <div className="flex flex-col gap-1.5">
                     <Link
-                      href={`/dashboard/administrador/gestionEstudiantes/${student.id}`}
+                      href={`/dashboard/administrador/gestionEstudiantes/${student.tuition_number}`}
                       className="inline-flex w-fit items-center rounded-lg border border-cyan-500/20 bg-cyan-500/10 px-2.5 py-1 text-xs font-bold tracking-wide text-cyan-700 uppercase transition-colors hover:bg-cyan-500/20 dark:text-cyan-400"
                     >
                       {student.tuition_number}

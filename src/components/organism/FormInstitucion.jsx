@@ -102,7 +102,7 @@ export default function FormInstitucion({
       {/* Sección 1: Información Institucional */}
       <div className="space-y-2">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 items-start w-full">
-          <div caseName="w-fit">
+          <div className="w-fit">
             <Input
               name="SIG"
               label="Código SIG"
