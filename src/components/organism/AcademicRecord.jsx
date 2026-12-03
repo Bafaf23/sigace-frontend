@@ -74,7 +74,7 @@ export default function RecordAcademico({ periodStudent, idStudent }) {
       }))
     : [];
 
-    console.log("Lapses:", lapses);
+  console.log("Lapses:", lapses);
 
   return (
     <div className="w-full space-y-6">
@@ -140,7 +140,7 @@ export default function RecordAcademico({ periodStudent, idStudent }) {
                 <h1 className="text-xl dark:text-zinc-300 font-bold">
                   {lapse.lapse_name}
                 </h1>
-                <span
+                {/*  <span
                   className={`font-bold text-xl ${
                     isApproved
                       ? "text-emerald-600 dark:text-emerald-400"
@@ -148,7 +148,7 @@ export default function RecordAcademico({ periodStudent, idStudent }) {
                   }`}
                 >
                   {gradeFinal} pts
-                </span>
+                </span> */}
               </div>
               {lapse.subjects?.map((subject) => (
                 <TarjetaMateriaNotas
