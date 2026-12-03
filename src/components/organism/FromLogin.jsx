@@ -96,17 +96,21 @@ export default function FromLogin({ schoolName }) {
           </p>
         </div>
         <div className="font-bold text-slate-800 dark:text-zinc-400 uppercase text-center">
-          {schoolName ? schoolName : "Sistema adminstrativo sudo"}
+          {schoolName
+            ? `control de estudio ${schoolName}`
+            : "sistema adminstrativo"}
         </div>
         {hasRememberedUser ? (
           <div className="flex items-center gap-5">
             <div className="flex h-12 w-12 items-center justify-center rounded-full bg-cyan-500 dark:bg-orange-600 text-white dark:text-orange-100">
-              <h2 className="text-2xl font-extrabold">{rememberUser.name.split("")[0]}</h2>
+              <h2 className="text-2xl font-extrabold">
+                {rememberUser.name.split("")[0]}
+              </h2>
             </div>
             <div className="flex gap-2 mt-2">
-              <h1 className="text-2xl font-extrabold text-zinc-900 dark:text-zinc-300 ">
+              <h1 className="text-2xl font-extrabold text-zinc-800 dark:text-zinc-300 ">
                 Hola,{" "}
-                <span className="capitalize  text-slate-700 dark:text-zinc-100">
+                <span className="capitalize  text-zinc-900 dark:text-zinc-100">
                   {hasRememberedUser ? rememberUser.name : ""}
                 </span>
                 <p className="text-sm font-medium text-zinc-500 dark:text-zinc-400">
