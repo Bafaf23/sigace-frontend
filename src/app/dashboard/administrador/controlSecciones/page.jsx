@@ -152,6 +152,8 @@ export default function ControlSecciones() {
     );
   }
 
+  console.log(user.user.role);
+
   const isGlobalLoading = sectionsLoading || studentsLoading;
 
   return (
@@ -162,13 +164,15 @@ export default function ControlSecciones() {
         </h2>
 
         <div className="hidden md:block">
-          <Button
-            onClick={() => setIsOpen(true)}
-            icon={faPlus}
-            classNameBtn="bg-cyan-600 text-zinc-100 hover:bg-cyan-700"
-          >
-            Crear sección
-          </Button>
+          {user?.user.role == "adminstrador" && (
+            <Button
+              onClick={() => setIsOpen(true)}
+              icon={faPlus}
+              classNameBtn="bg-cyan-600 text-zinc-100 hover:bg-cyan-700"
+            >
+              Crear sección
+            </Button>
+          )}
         </div>
       </div>
 
@@ -194,13 +198,15 @@ export default function ControlSecciones() {
       />
 
       <div className="md:hidden w-full justify-end flex">
-        <Button
-          onClick={() => setIsOpen(true)}
-          icon={faPlus}
-          classNameBtn="bg-cyan-600 text-zinc-100 hover:bg-cyan-700 w-full"
-        >
-          Crear sección
-        </Button>
+        {user?.user.role == "adminstrador" && (
+          <Button
+            onClick={() => setIsOpen(true)}
+            icon={faPlus}
+            classNameBtn="bg-cyan-600 text-zinc-100 hover:bg-cyan-700 w-full"
+          >
+            Crear sección
+          </Button>
+        )}
       </div>
 
       {isGlobalLoading ? (

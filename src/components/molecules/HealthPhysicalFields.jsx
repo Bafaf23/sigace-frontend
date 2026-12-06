@@ -20,16 +20,17 @@ const HealthPhysicalFields = ({ datos, manejarCambio }) => {
       <div className="grid grid-cols-2 gap-2">
         <Input
           name={"allergies"}
-          label={"Allergies"}
+          label={"Alergias"}
           placeholder="Asma, Rinitis, etc."
           onChange={manejarCambio}
           value={datos.allergies}
         />
         <Input
-          label="Condicion Medica"
+          name={"medicalCondition"}
+          label={"Condición Médica"}
           placeholder="Otitis, Diabetes, etc."
           onChange={manejarCambio}
-          value={datos.discapacidad}
+          value={datos.medicalCondition}
         />
       </div>
 

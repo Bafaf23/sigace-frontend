@@ -2,10 +2,18 @@
 
 import Loading from "@/app/loading";
 import Banner from "@/components/atom/Banner";
-import Icon from "@/components/atom/Icon";
 import InfoCard from "@/components/atom/InfoCard";
 import AccessDenied from "@/components/molecules/AccessDenied";
 import HeaderDashbord from "@/components/molecules/HeaderDashbord";
+import {
+  CartesianGrid,
+  Legend,
+  Tooltip,
+  BarChart,
+  XAxis,
+  YAxis,
+  Bar,
+} from "recharts";
 import { useAuth } from "@/context/AuthContext";
 import { metricsAdmin } from "@/services/metrics/metricsSudo";
 import {
@@ -97,6 +105,36 @@ export default function AdminPage() {
             message="Garantisemos la seguridad no compartas tus credenciales con nadien."
           />
         </div>
+      </section>
+      <section className="mt-6">
+        <h2 className="text-3xl dark:text-zinc-200 font-extrabold mb-4">
+          Total de estudiantes por género
+        </h2>
+
+        <BarChart
+          width={800}
+          height={400}
+          data={metrics.gender || []}
+          margin={{ top: 5, right: 30, left: 20, bottom: 5 }}
+        >
+          <CartesianGrid strokeDasharray="3 3" />
+          <XAxis dataKey="name" />
+          <YAxis allowDecimals={false} />
+          <Tooltip />
+          <Legend />
+          <Bar
+            dataKey="male"
+            fill="#05b7ed"
+            name="Hombres"
+            radius={[4, 4, 0, 0]}
+          />
+          <Bar
+            dataKey="female"
+            fill="#9207e8"
+            name="Mujeres"
+            radius={[4, 4, 0, 0]}
+          />
+        </BarChart>
       </section>
     </section>
   );

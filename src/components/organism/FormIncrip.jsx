@@ -28,6 +28,9 @@ export default function FormInscrip({ mode, student, onSuccess }) {
     phone: student?.phone || "",
     gender: student?.gender || "",
     status: student?.status || "",
+    country: student?.country || "Venezuela",
+    state: student?.state || "",
+    municipality: student?.municipality || "",
     birthDate: student?.birth_date
       ? new Date(student.birth_date).toISOString().split("T")[0]
       : "",
@@ -171,11 +174,16 @@ export default function FormInscrip({ mode, student, onSuccess }) {
 
       {/* PASO 1: Datos Personales (Común para todos) */}
       {passed === 1 && (
-        <PersonalDataFields
-          datos={formData}
-          manejarCambio={handleChange}
-          mode={mode}
-        />
+        <>
+          <h2 className="text-xl font-extrabold text-amber-500">
+            Datos del Estudiante
+          </h2>
+          <PersonalDataFields
+            datos={formData}
+            manejarCambio={handleChange}
+            mode={mode}
+          />
+        </>
       )}
 
       {/* FLUJO: NUEVO INGRESO (isNewEntry: true) */}
@@ -185,10 +193,12 @@ export default function FormInscrip({ mode, student, onSuccess }) {
             <AcademicFields datos={formData} manejarCambio={handleChange} />
           )}
           {passed === 3 && (
-            <HealthPhysicalFields
-              datos={formData}
-              manejarCambio={handleChange}
-            />
+            <>
+              <HealthPhysicalFields
+                datos={formData}
+                manejarCambio={handleChange}
+              />
+            </>
           )}
           {passed === 4 && (
             <LegalRepresentativeFields
@@ -203,16 +213,26 @@ export default function FormInscrip({ mode, student, onSuccess }) {
       {mode !== "edit" && !formData.isNewEntry && (
         <>
           {passed === 2 && (
-            <HealthPhysicalFields
-              datos={formData}
-              manejarCambio={handleChange}
-            />
+            <>
+              <h2 className="text-xl font-extrabold text-amber-500">
+                Datos Físicos y de Salud
+              </h2>
+              <HealthPhysicalFields
+                datos={formData}
+                manejarCambio={handleChange}
+              />
+            </>
           )}
           {passed === 3 && (
-            <LegalRepresentativeFields
-              datos={formData}
-              manejarCambio={handleChange}
-            />
+            <>
+              <h2 className="text-xl font-extrabold text-amber-500">
+                Datos del Representante Legal
+              </h2>
+              <LegalRepresentativeFields
+                datos={formData}
+                manejarCambio={handleChange}
+              />
+            </>
           )}
         </>
       )}
@@ -232,6 +252,9 @@ export default function FormInscrip({ mode, student, onSuccess }) {
       {/* PASO FINAL: Información de Cuenta (Solo en creación) */}
       {passed === totalSteps && mode !== "edit" && (
         <div className="space-y-6">
+          <h2 className="text-xl font-extrabold text-amber-500">
+            Información de Cuenta
+          </h2>
           <Banner
             icon={faStopCircle}
             title="Reglamento, términos y condiciones"
