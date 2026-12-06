@@ -133,6 +133,28 @@ export const menuLink = {
       href: "/dashboard/sudo/servicios",
     },
   ],
+  gestion: [
+    {
+      icon: faHome,
+      label: "Mi Inicio",
+      href: "/dashboard/administrador",
+    },
+    {
+      icon: faSitemap,
+      label: "Control de Secciones",
+      href: "/dashboard/administrador/controlSecciones",
+    },
+    {
+      icon: faBowlRice,
+      label: "Asignaturas",
+      href: "/dashboard/administrador/gestionAsignaturas",
+    },
+    {
+      icon: faUserGraduate,
+      label: "Gestion de Estudiantes",
+      href: "/dashboard/administrador/gestionEstudiantes",
+    },
+  ],
 };
 
 export default function NavbarSidebar() {

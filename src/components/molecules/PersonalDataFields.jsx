@@ -18,8 +18,8 @@ import { faIdCard } from "@fortawesome/free-solid-svg-icons";
 
 const PersonalDataFields = ({ datos, manejarCambio, mode }) => {
   const documentType = [
-    { value: "V", label: "V" },
-    { value: "CE", label: "CE" },
+    { value: "V", label: "Venezolano" },
+    { value: "CE", label: "Cedula Estudiantil" },
   ];
 
   const genderSel = [
@@ -90,6 +90,29 @@ const PersonalDataFields = ({ datos, manejarCambio, mode }) => {
           options={genderSel}
           onChange={manejarCambio}
           value={datos?.gender}
+        />
+      </div>
+      <div className="grid grid-cols-2 md:grid-cols-3 place-items-end gap-2">
+        <Input
+          name={"country"}
+          label={"Pais de nacimineto"}
+          placeholder={"España"}
+          onChange={manejarCambio}
+          value={datos?.country}
+        />
+        <Input
+          name={"state"}
+          label={"Estado"}
+          placeholder={"Delta macuro"}
+          onChange={manejarCambio}
+          value={datos?.state}
+        />
+        <Input
+          name={"municipality"}
+          label={"Municipio"}
+          placeholder={"Paz castillo"}
+          onChange={manejarCambio}
+          value={datos?.municipality}
         />
       </div>
       <div className="grid grid-cols-2 md:grid-cols-2 place-items-end gap-2">
