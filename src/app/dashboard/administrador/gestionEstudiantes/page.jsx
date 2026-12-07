@@ -232,16 +232,28 @@ export default function GestionEstudiantesPage() {
                 <td className="px-6 py-4">
                   <div className="flex items-center gap-2">
                     {student.enrollment && (
-                      <Link
-                        href={`${process.env.NEXT_PUBLIC_API_URL}/reports/${student.tuition_number}/enrollment`}
-                        target="_blank"
-                      >
-                        <Button
-                          icon={faClipboardList}
-                          titel="Descargar Planilla de Inscripción"
-                          classNameBtn=" bg-cyan-600 hover:bg-cyan-700 text-white"
-                        />
-                      </Link>
+                      <>
+                        <Link
+                          href={`${process.env.NEXT_PUBLIC_API_URL}/reports/${student.tuition_number}/enrollment`}
+                          target="_blank"
+                        >
+                          <Button
+                            icon={faClipboardList}
+                            titel="Descargar Planilla de Inscripción"
+                            classNameBtn=" bg-cyan-600 hover:bg-cyan-700 text-white"
+                          />
+                        </Link>
+                        <Link
+                          href={`${process.env.NEXT_PUBLIC_API_URL}/reports/${student.tuition_number}/certificado-estudio`}
+                          target="_blank"
+                        >
+                          <Button
+                            icon={faClipboardList}
+                            titel="Constancia de estudio"
+                            classNameBtn=" bg-amber-500 hover:bg-amber-600 text-white"
+                          />
+                        </Link>
+                      </>
                     )}
                     <Button
                       icon={faFileCircleCheck}
