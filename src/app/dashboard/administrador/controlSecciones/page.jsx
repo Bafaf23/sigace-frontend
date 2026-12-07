@@ -152,8 +152,6 @@ export default function ControlSecciones() {
     );
   }
 
-  console.log(user.user.role);
-
   const isGlobalLoading = sectionsLoading || studentsLoading;
 
   return (
@@ -164,7 +162,7 @@ export default function ControlSecciones() {
         </h2>
 
         <div className="hidden md:block">
-          {user?.user.role == "adminstrador" && (
+          {user?.user.role == "administrador" && (
             <Button
               onClick={() => setIsOpen(true)}
               icon={faPlus}
@@ -198,7 +196,7 @@ export default function ControlSecciones() {
       />
 
       <div className="md:hidden w-full justify-end flex">
-        {user?.user.role == "adminstrador" && (
+        {user?.user.role == "administrador" && (
           <Button
             onClick={() => setIsOpen(true)}
             icon={faPlus}
