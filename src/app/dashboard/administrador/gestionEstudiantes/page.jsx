@@ -24,6 +24,7 @@ import {
   faClipboardList,
   faInfo,
   faFileCircleCheck,
+  faGraduationCap,
 } from "@fortawesome/free-solid-svg-icons";
 import Link from "next/link";
 import { useState, useEffect, useCallback } from "react";
@@ -231,30 +232,31 @@ export default function GestionEstudiantesPage() {
                 </td>
                 <td className="px-6 py-4">
                   <div className="flex items-center gap-2">
-                    {student.enrollment && (
-                      <>
-                        <Link
-                          href={`${process.env.NEXT_PUBLIC_API_URL}/reports/${student.tuition_number}/enrollment`}
-                          target="_blank"
-                        >
-                          <Button
-                            icon={faClipboardList}
-                            titel="Descargar Planilla de Inscripción"
-                            classNameBtn=" bg-cyan-600 hover:bg-cyan-700 text-white"
-                          />
-                        </Link>
-                        <Link
-                          href={`${process.env.NEXT_PUBLIC_API_URL}/reports/${student.tuition_number}/certificado-estudio`}
-                          target="_blank"
-                        >
-                          <Button
-                            icon={faClipboardList}
-                            titel="Constancia de estudio"
-                            classNameBtn=" bg-amber-500 hover:bg-amber-600 text-white"
-                          />
-                        </Link>
-                      </>
+                    {student.condition && (
+                      <Link
+                        href={`${process.env.NEXT_PUBLIC_API_URL}/reports/${student.tuition_number}/enrollment`}
+                        target="_blank"
+                      >
+                        <Button
+                          icon={faClipboardList}
+                          titel="Descargar Planilla de Inscripción"
+                          classNameBtn=" bg-cyan-600 hover:bg-cyan-700 text-white"
+                        />
+                      </Link>
                     )}
+                    {student.condition !== "garduado" && (
+                      <Link
+                        href={`${process.env.NEXT_PUBLIC_API_URL}/reports/${student.tuition_number}/certificado-estudio`}
+                        target="_blank"
+                      >
+                        <Button
+                          icon={faGraduationCap}
+                          titel="Constancia de estudio"
+                          classNameBtn=" bg-amber-500 hover:bg-amber-600 text-white"
+                        />
+                      </Link>
+                    )}
+
                     <Button
                       icon={faFileCircleCheck}
                       onClick={() => setIsOpentC(true)}
@@ -268,14 +270,14 @@ export default function GestionEstudiantesPage() {
             renderMovilCard={(student) => (
               <div
                 key={`movil-${student.id}`}
-                className="mb-3 flex flex-col gap-3 rounded-2xl border border-dashed border-slate-100 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900"
+                className="mb-3 flex flex-col gap-3 rounded-2xl border border-dashed border-slate-100 bg-white p-5 shadow-sm dark:border-zinc-700 dark:bg-zinc-900"
               >
-                <div className="flex items-start justify-between border-b border-slate-100 pb-2 dark:border-slate-800">
+                <div className="flex items-start justify-between border-b border-slate-100 pb-2 dark:border-zinc-700">
                   <div>
-                    <span className="block font-mono text-[10px] font-bold tracking-wider text-indigo-500">
+                    <span className="block text-[13px] font-bold tracking-wider text-cyan-500">
                       {student.tuition_number || "?"}
                     </span>
-                    <h3 className="mt-0.5 text-sm font-bold text-slate-800 capitalize dark:text-slate-200">
+                    <h3 className="mt-0.5 font-bold text-slate-800 dark:text-slate-200">
                       {student.user?.name} {student.user?.last_name}
                     </h3>
                   </div>
@@ -294,16 +296,16 @@ export default function GestionEstudiantesPage() {
                   )}
                 </div>
 
-                <div className="grid grid-cols-2 gap-2 text-[11px] text-slate-600 dark:text-slate-400">
+                <div className="grid grid-cols-2 gap-2 text-[12px] text-slate-600 dark:text-zinc-100">
                   <p>
-                    <span className="text-slate-400">C.I:</span>{" "}
+                    <span className="dark:text-zinc-300">C.I:</span>{" "}
                     {student.user?.id_card}
                   </p>
                 </div>
 
                 <div className="flex items-center justify-between pt-1 text-[11px]">
                   <div className="flex gap-1">
-                    <span className="rounded-md border border-indigo-500/10 bg-indigo-500/10 px-2 py-0.5 font-bold text-indigo-600">
+                    <span className="rounded-md border border-amber-500/10 bg-amber-500/10 px-2 py-0.5 font-bold text-amber-500">
                       {student.enrollment?.year?.name || `Sin año`}
                     </span>
                     <span className="rounded-md bg-slate-500/10 px-2 py-0.5 font-bold text-slate-700 dark:text-slate-300">
@@ -311,7 +313,7 @@ export default function GestionEstudiantesPage() {
                     </span>
                   </div>
                   <span
-                    className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                    className={`rounded-full capitalize px-2 py-0.5 text-[12px] font-bold ${
                       student.condition === "nuevo_ingreso"
                         ? "bg-emerald-500/10 text-emerald-600"
                         : "bg-orange-500/10 text-orange-600"

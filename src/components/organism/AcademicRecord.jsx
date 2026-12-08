@@ -1,14 +1,14 @@
 import { useState, useEffect } from "react";
 import { getRecordStudent } from "@/services/student/getRecordStudent";
 import TarjetaMateriaNotas from "../molecules/TarjetaMateriaNotas";
-import Label from "../atom/Label";
-import Selector from "../atom/Selector";
+import Icon from "../atom/Icon";
 import {
   faBook,
   faBookBookmark,
   faBoxArchive,
   faChain,
   faCheck,
+  faGraduationCap,
 } from "@fortawesome/free-solid-svg-icons";
 
 export default function RecordAcademico({ periodStudent, idStudent }) {
@@ -74,43 +74,50 @@ export default function RecordAcademico({ periodStudent, idStudent }) {
       }))
     : [];
 
-  console.log("Lapses:", lapses);
-
   return (
-    <div className="w-full space-y-6">
+    <div className="w-full space-y-6 h-full">
       {/* Selector de Período */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white dark:bg-zinc-800 p-5 rounded-2xl border border-slate-200 dark:border-zinc-800 shadow-sm transition-colors">
-        <div>
-          <h2 className="text-xl font-bold text-slate-800 dark:text-zinc-100 tracking-tight">
-            Récord Académico de Evaluaciones
-          </h2>
-          <p className="text-sm text-cyan-600 dark:text-cyan-400 font-semibold mt-0.5">
-            {period?.section?.year?.name} — Sección &quot;
-            {period?.section?.name}&quot;
-          </p>
-          <p className="text-sm text-slate-500 dark:text-zinc-400 font-medium">
-            Estatus:{" "}
-            <span className="font-semibold text-slate-700 dark:text-zinc-200">
-              {period?.status}
+        <div className="space-y-3">
+          <div className="space-x-2 flex items-center">
+            <span>
+              <Icon icon={faGraduationCap} />
             </span>
-          </p>
-        </div>
-
-        <select
-          className="bg-slate-50 dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700/70 rounded-xl p-2.5 text-sm font-medium text-slate-700 dark:text-zinc-200 focus:ring-2 focus:ring-orange-500 focus:outline-none shadow-sm cursor-pointer transition-colors"
-          value={selectedPeriod}
-          onChange={(e) => setSelectedPeriod(parseInt(e.target.value, 10))}
-        >
-          {periodStudent.map((rec, index) => (
-            <option
-              key={rec?.period?.id || index}
-              value={index}
-              className="bg-white dark:bg-zinc-900 text-slate-800 dark:text-zinc-200"
+            <h2 className="text-2xl font-bold text-slate-800 dark:text-zinc-100 tracking-tight">
+              Récord Académico ({period.period.name})
+            </h2>
+          </div>
+          <div className="flex gap-10 items-center">
+            <select
+              className="bg-slate-50 dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700/70 rounded-xl p-2.5 text-sm font-medium text-slate-700 dark:text-zinc-200 focus:ring-2 focus:ring-orange-500 focus:outline-none shadow-sm cursor-pointer transition-colors"
+              value={selectedPeriod}
+              onChange={(e) => setSelectedPeriod(parseInt(e.target.value, 10))}
             >
-              Periodo Escolar - {rec?.period?.name}
-            </option>
-          ))}
-        </select>
+              {periodStudent.map((rec, index) => (
+                <option
+                  key={rec?.period?.id || index}
+                  value={index}
+                  className="bg-white dark:bg-zinc-900 text-slate-800 dark:text-zinc-200"
+                >
+                  Periodo academico - {rec?.period?.name}
+                </option>
+              ))}
+            </select>
+
+            <div>
+              <p className="text-sm text-cyan-600 dark:text-cyan-400 font-semibold mt-0.5">
+                {period?.section?.year?.name} — Sección &quot;
+                {period?.section?.name}&quot;
+              </p>
+              <p className="text-sm text-slate-500 dark:text-zinc-400 font-medium">
+                Estatus:{" "}
+                <span className="font-semibold text-slate-700 dark:text-zinc-200">
+                  {period?.status}
+                </span>
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
 
       {/* Estado de Carga / Tabla */}
@@ -132,23 +139,11 @@ export default function RecordAcademico({ periodStudent, idStudent }) {
         /* Lista de Materias */
         lapses?.map((lapse) => {
           return (
-            <div
-              key={lapse.lapse_name}
-              className="bg-withe shadow border border-slate-200 p-3 dark:border-zinc-700 rounded-xl"
-            >
+            <div key={lapse.lapse_name}>
               <div className="flex justify-between">
                 <h1 className="text-xl dark:text-zinc-300 font-bold">
                   {lapse.lapse_name}
                 </h1>
-                {/*  <span
-                  className={`font-bold text-xl ${
-                    isApproved
-                      ? "text-emerald-600 dark:text-emerald-400"
-                      : "text-rose-600 dark:text-rose-400"
-                  }`}
-                >
-                  {gradeFinal} pts
-                </span> */}
               </div>
               {lapse.subjects?.map((subject) => (
                 <TarjetaMateriaNotas
