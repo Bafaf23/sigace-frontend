@@ -30,10 +30,9 @@ export default function RecordAcademico({ periodStudent, idStudent }) {
       .then((data) => {
         const periodData = data?.data;
 
-        const newData = periodData?.find((n) => n.is_active === true);
+        const newData = periodData?.find((n) => n.is_active === true) || [];
 
         setLapse(periodData);
-        console.log("Lapses:", periodData);
         setSubjectsList(newData || []);
       })
       .catch((err) => {
@@ -45,7 +44,7 @@ export default function RecordAcademico({ periodStudent, idStudent }) {
       });
   }, [period, idStudent]);
 
-  if (!periodStudent || periodStudent.length === 0) {
+  if (!periodStudent) {
     return (
       <div className="w-full text-center p-8 bg-white dark:bg-zinc-800 rounded-2xl border border-slate-200 dark:border-zinc-800 shadow-sm transition-colors">
         <p className="text-sm text-slate-500 dark:text-zinc-400">
@@ -55,32 +54,24 @@ export default function RecordAcademico({ periodStudent, idStudent }) {
     );
   }
 
-  const staticStart = [
-    { name: "Código", icon: faChain },
-    { name: "Asignatura", icon: faBook },
-    { name: "Nomenclatura", icon: faBoxArchive },
-  ];
-
-  const staticEnd = [
-    { name: "Definitiva", icon: faCheck },
-    { name: "Estatus", icon: faCheck },
-  ];
-
-  // Renderizado dinámico de las columnas de lapsos
-  const lapsesColumns = Array.isArray(lapses)
-    ? lapses.map((lapse) => ({
-        name: lapse?.lapse_name || "Lapso",
-        icon: faBookBookmark,
-      }))
-    : [];
+  if (loading) {
+    return (
+      <div className="w-full text-center p-12 bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-zinc-800 shadow-sm transition-colors">
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-cyan-500 mx-auto mb-4" />
+        <p className="text-sm text-slate-500 dark:text-zinc-400 font-medium">
+          Sincronizando calificaciones...
+        </p>
+      </div>
+    );
+  }
 
   return (
-    <div className="w-full space-y-6 h-full">
+    <div className="w-fullspace-y-6 h-full">
       {/* Selector de Período */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white dark:bg-zinc-800 p-5 rounded-2xl border border-slate-200 dark:border-zinc-800 shadow-sm transition-colors">
+      <div className="flex flex-col gap-4 bg-white dark:bg-zinc-900 p-5 rounded-2xl border border-slate-200 dark:border-zinc-800 shadow-sm transition-colors">
         <div className="space-y-3">
           <div className="space-x-2 flex items-center">
-            <span>
+            <span className="text-orange-500">
               <Icon icon={faGraduationCap} />
             </span>
             <h2 className="text-2xl font-bold text-slate-800 dark:text-zinc-100 tracking-tight">
@@ -118,43 +109,52 @@ export default function RecordAcademico({ periodStudent, idStudent }) {
             </div>
           </div>
         </div>
-      </div>
+        <div className="bg-zinc-700/20 p-5 rounded-2xl">
+          {!lapses || lapses.length === 0 ? (
+            <div className="text-center py-8 px-4 rounded-xl text-md text-slate-500 dark:text-zinc-400">
+              No hay información de calificaciones asociada a este estudiante
+            </div>
+          ) : (
+            <div className="space-y-6">
+              {lapses.map((lapse, index) => (
+                <section
+                  key={lapse.id || `${lapse.lapse_name}-${index}`}
+                  className="space-y-3 w-full"
+                >
+                  <div className="flex items-center justify-between border-b border-slate-200 dark:border-zinc-800 pb-2">
+                    <h2 className="text-lg sm:text-xl font-bold text-slate-800 dark:text-zinc-200">
+                      {lapse.lapse_name || `Lapso ${index + 1}`}
+                    </h2>
+                    <span className="text-xs font-medium text-slate-500 dark:text-zinc-400">
+                      {lapse.subjects?.length || 0}
+                      {lapse.subjects?.length === 1 ? "materia" : "materias"}
+                    </span>
+                  </div>
 
-      {/* Estado de Carga / Tabla */}
-      {loading ? (
-        <div className="w-full text-center p-12 bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-zinc-800 shadow-sm transition-colors">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-500 mx-auto mb-4" />
-          <p className="text-sm text-slate-500 dark:text-zinc-400 font-medium">
-            Sincronizando calificaciones...
-          </p>
-        </div>
-      ) : subjectsList.subjects?.length === 0 ? (
-        <div className="w-full text-center p-8 bg-white dark:bg-zinc-800 rounded-2xl border border-slate-200 dark:border-zinc-800 shadow-sm transition-colors">
-          <p className="text-sm text-slate-500 dark:text-zinc-400">
-            El alumno seleccionado no cuenta con calificaciones o evaluaciones
-            cargadas para este periodo.
-          </p>
-        </div>
-      ) : (
-        /* Lista de Materias */
-        lapses?.map((lapse) => {
-          return (
-            <div key={lapse.lapse_name}>
-              <div className="flex justify-between">
-                <h1 className="text-xl dark:text-zinc-300 font-bold">
-                  {lapse.lapse_name}
-                </h1>
-              </div>
-              {lapse.subjects?.map((subject) => (
-                <TarjetaMateriaNotas
-                  key={subject.code_subject}
-                  subject={subject}
-                />
+                  {lapse.subjects?.length > 0 ? (
+                    <div className="">
+                      {lapse.subjects.map((subject, subIndex) => (
+                        <TarjetaMateriaNotas
+                          key={
+                            subject.code_subject ||
+                            subject.id ||
+                            `${subject.name}-${subIndex}`
+                          }
+                          subject={subject}
+                        />
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="text-xs text-slate-500 dark:text-zinc-400 italic py-2">
+                      No hay materias registradas en este lapso.
+                    </p>
+                  )}
+                </section>
               ))}
             </div>
-          );
-        })
-      )}
+          )}
+        </div>
+      </div>
     </div>
   );
 }
