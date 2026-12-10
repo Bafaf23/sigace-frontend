@@ -106,7 +106,7 @@ export default function AdminPage() {
           />
         </div>
       </section>
-      <section className="mt-6 flex justify-between items-center">
+      <section className="mt-6 md:flex justify-between items-center md:flex-col lg:flex-row hidden">
         <div>
           <h2 className="text-3xl dark:text-zinc-200 font-extrabold mb-4">
             Total de estudiantes por género
