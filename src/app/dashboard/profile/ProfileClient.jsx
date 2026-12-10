@@ -152,26 +152,28 @@ export default function ProfileClient() {
                 <div className="relative">
                   <button
                     className="dark:text-white dark:hover:text-zinc-200 hover:cursor-pointer"
+                    type="button"
+                    aria-expanded={options}
                     onClick={() => {
                       setOption(!options);
                     }}
                   >
                     <Icon icon={faEllipsis} className="text-2xl" />
-                    {options && (
-                      <div className="absolute transition-all -left-30 bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 p-4 rounded-2xl w-50 flex flex-col gap-2">
-                        {optionsSys.map((option) => (
-                          <button
-                            key={option.name}
-                            className={`flex gap-2 items-center p-2 rounded-2xl ${option.className}`}
-                            onClick={option.onClick}
-                          >
-                            <Icon icon={option.icon} />
-                            <h3>{option.name}</h3>
-                          </button>
-                        ))}
-                      </div>
-                    )}
                   </button>
+                  {options && (
+                    <div className="absolute transition-all -left-30 bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 p-4 rounded-2xl w-50 flex flex-col gap-2">
+                      {optionsSys.map((option) => (
+                        <button
+                          key={option.name}
+                          className={`flex gap-2 items-center p-2 rounded-2xl ${option.className}`}
+                          onClick={option.onClick}
+                        >
+                          <Icon icon={option.icon} />
+                          <h3>{option.name}</h3>
+                        </button>
+                      ))}
+                    </div>
+                  )}
                 </div>
               </div>
             </div>
@@ -208,106 +210,111 @@ export default function ProfileClient() {
       </section>
 
       {/* PANEL DERECHO: DATOS INSTITUCIONALES */}
-      <section className="grid md:grid-cols-3 grid-cols-1 gap-3">
-        {/* escuela */}
-        <div className="space-y-6 flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 col-span-2">
-          {/* Encabezado del Panel */}
-          <div className="space-y-1">
-            <div className="flex gap-5">
-              <div className="dark:bg-white/80 rounded-2xl">
-                <Image
-                  src={`${URLR2}/${school?.logo}`}
-                  alt={`Logo de ${school?.name}`}
-                  width={100}
-                  height={100}
-                />
-              </div>
-              <div className="w-full">
-                <div className="flex justify-between items-center">
-                  <h2 className="text-2xl font-bold text-slate-800 dark:text-zinc-100 tracking-tighteright">
-                    {school?.name || "Liceo aquí"}
-                  </h2>
-                  <div className="bg-orange-500/30 py-1 px-5 rounded-2xl">
-                    <span className="font-bold  text-orange-500">
-                      {school?.SIG || "SIG aquí"}
-                    </span>
+      {school && (
+        <section className="grid md:grid-cols-3 grid-cols-1 gap-3">
+          {/* escuela */}
+          <div className="space-y-6 flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 col-span-2">
+            {/* Encabezado del Panel */}
+            <div className="space-y-1">
+              <div className="flex gap-5">
+                <div className="dark:bg-white/80 rounded-2xl">
+                  <Image
+                    src={`${URLR2}/${school?.logo}`}
+                    alt={`Logo de ${school?.name}`}
+                    width={100}
+                    height={100}
+                  />
+                </div>
+                <div className="w-full">
+                  <div className="flex justify-between items-center">
+                    <h2 className="text-2xl font-bold text-slate-800 dark:text-zinc-100 tracking-tighteright">
+                      {school?.name || "Liceo aquí"}
+                    </h2>
+                    <div className="bg-orange-500/30 py-1 px-5 rounded-2xl">
+                      <span className="font-bold  text-orange-500">
+                        {school?.SIG || "SIG aquí"}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="flex gap-15">
+                    <ViewInfo
+                      icon={faCodepen}
+                      label="código DEA"
+                      info={school?.code_DEA || "DEA aquí"}
+                    />
+                    <ViewInfo
+                      label="Director"
+                      icon={faUser}
+                      info={
+                        `${director?.name || "null"} ${director?.last_name || "null"}` ||
+                        "DEA aquí"
+                      }
+                    />
                   </div>
                 </div>
-                <div className="flex gap-15">
-                  <ViewInfo
-                    icon={faCodepen}
-                    label="código DEA"
-                    info={school?.code_DEA || "DEA aquí"}
-                  />
-                  <ViewInfo
-                    label="Director"
-                    icon={faUser}
-                    info={
-                      `${director?.name || "null"} ${director?.last_name || "null"}` ||
-                      "DEA aquí"
-                    }
-                  />
-                </div>
               </div>
             </div>
-          </div>
 
-          {/* Contenido Principal: Adaptable de 1 columna a 2 en pantallas medianas */}
-          <div className="grid lg:grid-cols-4 md:grid-cols-2 grid-cols-2 gap-4 dark:bg-zinc-700/50 bg-zinc-200/60 p-3 rounded-2xl">
-            <span className="col-span-1 md:col-span-2">
+            {/* Contenido Principal: Adaptable de 1 columna a 2 en pantallas medianas */}
+            <div className="grid lg:grid-cols-4 md:grid-cols-2 grid-cols-2 gap-4 dark:bg-zinc-700/50 bg-zinc-200/60 p-3 rounded-2xl">
+              <span className="col-span-1 md:col-span-2">
+                <ViewInfo
+                  icon={faAddressBook}
+                  label="dirección"
+                  info={school?.address || "dirección"}
+                />
+              </span>
               <ViewInfo
-                icon={faAddressBook}
-                label="dirección"
-                info={school?.address || "dirección"}
+                icon={faCity}
+                label="ciudad"
+                info={school?.city || "ciudad aquí"}
               />
-            </span>
-            <ViewInfo
-              icon={faCity}
-              label="ciudad"
-              info={school?.city || "ciudad aquí"}
-            />
-            <ViewInfo
-              icon={faSquareLetterboxd}
-              label="correo"
-              info={school?.email || "correo aquí"}
-            />
-            <ViewInfo
-              icon={faPhone}
-              label="teléfono"
-              info={school?.phone || "teléfono aquí"}
-            />
-            <ViewInfo label="CDCE" info={school?.cdcee?.name || "CDCE aquí"} />
-            <ViewInfo
-              icon={faIdCardClip}
-              label="base de matrícula"
-              info={baseTitium}
-              className="dark:text-orange-400 text-cyan-500"
-            />
-          </div>
-        </div>
-        {/* centro de descarga */}
-        {user?.role == "administrador" && (
-          <div className="bg-white dark:bg-zinc-900 border dark:border-zinc-800 border-zinc-200 p-6 rounded-2xl space-y-2">
-            <h1 className="dark:text-zinc-100 font-bold text-xl">
-              Centro de descargas
-            </h1>
-            <div className="dark:bg-zinc-700/80 bg-zinc-200/60 p-4 rounded-2xl">
-              <p className="dark:text-zinc-100 text-md">
-                Descarga la información del sistema para hacer migraciones.
-              </p>
-            </div>
-            <div className="flex gap-5 mt-5">
-              <Button
-                icon={faDownload}
-                classNameBtn="bg-green-600 text-white w-full hover:bg-green-800"
-                onClick={() => setOpen(true)}
-              >
-                Estudiantes
-              </Button>
+              <ViewInfo
+                icon={faSquareLetterboxd}
+                label="correo"
+                info={school?.email || "correo aquí"}
+              />
+              <ViewInfo
+                icon={faPhone}
+                label="teléfono"
+                info={school?.phone || "teléfono aquí"}
+              />
+              <ViewInfo
+                label="CDCE"
+                info={school?.cdcee?.name || "CDCE aquí"}
+              />
+              <ViewInfo
+                icon={faIdCardClip}
+                label="base de matrícula"
+                info={baseTitium}
+                className="dark:text-orange-400 text-cyan-500"
+              />
             </div>
           </div>
-        )}
-      </section>
+          {/* centro de descarga */}
+          {user?.role == "administrador" && (
+            <div className="bg-white dark:bg-zinc-900 border dark:border-zinc-800 border-zinc-200 p-6 rounded-2xl space-y-2">
+              <h1 className="dark:text-zinc-100 font-bold text-xl">
+                Centro de descargas
+              </h1>
+              <div className="dark:bg-zinc-700/80 bg-zinc-200/60 p-4 rounded-2xl">
+                <p className="dark:text-zinc-100 text-md">
+                  Descarga la información del sistema para hacer migraciones.
+                </p>
+              </div>
+              <div className="flex gap-5 mt-5">
+                <Button
+                  icon={faDownload}
+                  classNameBtn="bg-green-600 text-white w-full hover:bg-green-800"
+                  onClick={() => setOpen(true)}
+                >
+                  Estudiantes
+                </Button>
+              </div>
+            </div>
+          )}
+        </section>
+      )}
 
       <section>
         {user.role !== "estudiante" && (
