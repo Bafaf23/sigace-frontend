@@ -18,6 +18,10 @@ const nextConfig = {
         protocol: "https",
         hostname: "www.provenzapro.com",
       },
+      {
+        protocol: "https",
+        hostname: "pub-133d60caf0c346d9bd682d3fa8a1b6f9.r2.dev",
+      },
     ],
   },
 };
